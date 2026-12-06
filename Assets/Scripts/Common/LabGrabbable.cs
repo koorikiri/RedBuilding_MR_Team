@@ -36,6 +36,10 @@ public class LabGrabbable : MonoBehaviour
         }
     }
 
+    public bool IsHeld => holder != null;
+
+    public Transform Holder => holder;
+
     public bool IsHeldBy(Transform point)
     {
         return holder == point;
