@@ -51,14 +51,26 @@ public class Bond : MonoBehaviour
         a.AddBond(this);
         b.AddBond(this);
 
-        // 物理：鎖住當下的相對位置；成鍵的兩顆互相不碰撞
-        joint = a.gameObject.AddComponent<FixedJoint>();
-        joint.connectedBody = b.Body;
-        joint.enableCollision = false;
-        joint.enablePreprocessing = false;
-
+        // 關節由 Atom 在排好鍵角後呼叫 RebuildJoint() 建立
         BuildSticks(a.bondVisualPrefab != null ? a.bondVisualPrefab : b.bondVisualPrefab);
         UpdateSticks();
+    }
+
+    /// <summary>
+    /// 以兩顆原子「目前」的相對位置重建 FixedJoint（鎖住當下形狀）。
+    /// 排列鍵角移動原子後必須呼叫，否則舊關節會把原子拉回原位。
+    /// </summary>
+    public void RebuildJoint()
+    {
+        if (broken || atomA == null || atomB == null) return;
+
+        // 要立刻移除，不能等到影格結束，否則這一個物理步舊關節還會作用
+        if (joint != null) DestroyImmediate(joint);
+
+        joint = atomA.gameObject.AddComponent<FixedJoint>();
+        joint.connectedBody = atomB.Body;
+        joint.enableCollision = false;
+        joint.enablePreprocessing = false;
     }
 
     // ---------- 外觀 ----------
@@ -80,8 +92,15 @@ public class Bond : MonoBehaviour
             }
 
             // 鍵只是外觀：拿掉 collider / rigidbody，免得擋到射線或被物理推走
-            foreach (var c in s.GetComponentsInChildren<Collider>()) Destroy(c);
-            foreach (var r in s.GetComponentsInChildren<Rigidbody>()) Destroy(r);
+            // （編輯模式的測試不能用 Destroy，所以分開處理）
+            foreach (var c in s.GetComponentsInChildren<Collider>())
+            {
+                if (Application.isPlaying) Destroy(c); else DestroyImmediate(c);
+            }
+            foreach (var r in s.GetComponentsInChildren<Rigidbody>())
+            {
+                if (Application.isPlaying) Destroy(r); else DestroyImmediate(r);
+            }
 
             sticks[i] = s.transform;
         }
