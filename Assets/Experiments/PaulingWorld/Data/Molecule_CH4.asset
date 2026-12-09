@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4a84a5b68f493bbb5779733d589578, type: 3}
+  m_Name: Molecule_CH4
+  m_EditorClassIdentifier: Assembly-CSharp::MoleculeData
+  displayName: "甲烷"
+  formula: CH4
+  structureImage: {fileID: 0}
+  description: "甲烷是正四面體分子，鍵角約 109.5°，是天然氣的主要成分，也是結構最簡單的有機化合物。"
+  hint: "以 C 為中心，接上 4 個 H。碳需要 4 條鍵，每個氫各接 1 條。"
+  hydrogen: 4
+  carbon: 1
+  nitrogen: 0
+  oxygen: 0
+  bonds:
+  - a: 0
+    b: 1
+    order: 1
+    count: 4

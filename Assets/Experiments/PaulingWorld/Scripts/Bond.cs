@@ -57,7 +57,7 @@ public class Bond : MonoBehaviour
     }
 
     /// <summary>
-    /// 以兩顆原子「目前」的相對位置重建 FixedJoint（鎖住當下形狀）。
+    /// 以兩顆原子「目前」的相對位置重建 FixedJoint（鎖住當下形狀）。m4
     /// 排列鍵角移動原子後必須呼叫，否則舊關節會把原子拉回原位。
     /// </summary>
     public void RebuildJoint()
