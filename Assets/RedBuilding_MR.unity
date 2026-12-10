@@ -208,7 +208,7 @@ MonoBehaviour:
   titleText: {fileID: 1236706475}
   bodyText: {fileID: 939695884}
   structureImage: {fileID: 1307838848}
-  hintDuration: 7
+  hintDuration: 5
   successTitleFormat: "{0}\uFF08{1}\uFF09"
   hintTitle: "\u7D44\u88DD\u63D0\u793A"
   incompleteReason: "\u5206\u5B50\u9084\u6C92\u7D44\u5B8C\u6574\uFF0C\u9084\u6709\u539F\u5B50\u7684\u9375\u6C92\u6709\u63A5\u6EFF\u3002"
@@ -1921,7 +1921,7 @@ MonoBehaviour:
   titleText: {fileID: 1924763772}
   bodyText: {fileID: 1257327911}
   structureImage: {fileID: 712170440}
-  hintDuration: 7
+  hintDuration: 5
   successTitleFormat: "{0}\uFF08{1}\uFF09"
   hintTitle: "\u7D44\u88DD\u63D0\u793A"
   incompleteReason: "\u5206\u5B50\u9084\u6C92\u7D44\u5B8C\u6574\uFF0C\u9084\u6709\u539F\u5B50\u7684\u9375\u6C92\u6709\u63A5\u6EFF\u3002"
@@ -4894,7 +4894,7 @@ MonoBehaviour:
   titleText: {fileID: 1678680396}
   bodyText: {fileID: 1490145752}
   structureImage: {fileID: 2146630267}
-  hintDuration: 7
+  hintDuration: 5
   successTitleFormat: "{0}\uFF08{1}\uFF09"
   hintTitle: "\u7D44\u88DD\u63D0\u793A"
   incompleteReason: "\u5206\u5B50\u9084\u6C92\u7D44\u5B8C\u6574\uFF0C\u9084\u6709\u539F\u5B50\u7684\u9375\u6C92\u6709\u63A5\u6EFF\u3002"
@@ -12435,7 +12435,7 @@ MonoBehaviour:
   titleText: {fileID: 979031545}
   bodyText: {fileID: 815411021}
   structureImage: {fileID: 1179201585}
-  hintDuration: 7
+  hintDuration: 5
   successTitleFormat: "{0}\uFF08{1}\uFF09"
   hintTitle: "\u7D44\u88DD\u63D0\u793A"
   incompleteReason: "\u5206\u5B50\u9084\u6C92\u7D44\u5B8C\u6574\uFF0C\u9084\u6709\u539F\u5B50\u7684\u9375\u6C92\u6709\u63A5\u6EFF\u3002"
@@ -18867,7 +18867,7 @@ MonoBehaviour:
   titleText: {fileID: 835420317}
   bodyText: {fileID: 49551267}
   structureImage: {fileID: 433751650}
-  hintDuration: 7
+  hintDuration: 5
   successTitleFormat: "{0}\uFF08{1}\uFF09"
   hintTitle: "\u7D44\u88DD\u63D0\u793A"
   incompleteReason: "\u5206\u5B50\u9084\u6C92\u7D44\u5B8C\u6574\uFF0C\u9084\u6709\u539F\u5B50\u7684\u9375\u6C92\u6709\u63A5\u6EFF\u3002"
@@ -21312,7 +21312,7 @@ MonoBehaviour:
   titleText: {fileID: 1205885508}
   bodyText: {fileID: 1940864834}
   structureImage: {fileID: 384918828}
-  hintDuration: 7
+  hintDuration: 5
   successTitleFormat: "{0}\uFF08{1}\uFF09"
   hintTitle: "\u7D44\u88DD\u63D0\u793A"
   incompleteReason: "\u5206\u5B50\u9084\u6C92\u7D44\u5B8C\u6574\uFF0C\u9084\u6709\u539F\u5B50\u7684\u9375\u6C92\u6709\u63A5\u6EFF\u3002"

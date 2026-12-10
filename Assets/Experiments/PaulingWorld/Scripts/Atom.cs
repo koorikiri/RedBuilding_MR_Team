@@ -73,6 +73,7 @@ public class Atom : MonoBehaviour
 
     // 暫存用，避免每個 FixedUpdate 產生垃圾
     static readonly List<Atom> tmpMolecule = new List<Atom>();
+    static readonly List<Atom> tmpLayoutMembers = new List<Atom>();
 
     // 被展示框吸附中：固定不動、不參與成鍵
     bool docked;
@@ -375,12 +376,12 @@ public class Atom : MonoBehaviour
     /// <summary>兩隻手抓著時成的鍵，等到剩下不超過一隻手抓著再補做鍵角排列。</summary>
     void TryDeferredLayout()
     {
-        var members = new List<Atom>();
-        GetMolecule(members);
+        // 等待期間每個物理步都會呼叫，重用暫存清單避免產生垃圾
+        GetMolecule(tmpLayoutMembers);
 
         int held = 0;
         Atom holder = null;
-        foreach (var m in members)
+        foreach (var m in tmpLayoutMembers)
         {
             if (m.IsHeld) { held++; holder = m; }
         }

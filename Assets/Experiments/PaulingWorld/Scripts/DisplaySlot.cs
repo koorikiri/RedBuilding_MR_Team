@@ -190,7 +190,7 @@ public class DisplaySlot : MonoBehaviour
         foreach (var a in occupant) a.Dock(a.Body.position + offset, false);
         Physics.SyncTransforms();
 
-        Debug.Log($"[DisplaySlot] {target.formula}: {LastResult}", this);
+        LogResult();
 
         resetColorAt = 0f;
 
@@ -264,9 +264,28 @@ public class DisplaySlot : MonoBehaviour
         if (clip != null && audioSource != null) audioSource.PlayOneShot(clip, volume);
     }
 
+    // 只在編輯器與開發版輸出判定結果
+    [System.Diagnostics.Conditional("UNITY_EDITOR"), System.Diagnostics.Conditional("DEVELOPMENT_BUILD")]
+    void LogResult()
+    {
+        Debug.Log($"[DisplaySlot] {target.formula}: {LastResult}", this);
+    }
+
+    // 用 MaterialPropertyBlock 改色，不會替每個展示框複製一份材質
+    static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    static readonly int ColorId = Shader.PropertyToID("_Color");
+    MaterialPropertyBlock colorBlock;
+
     void SetColor(Color c)
     {
-        if (indicator != null) indicator.material.color = c;
+        if (indicator == null) return;
+
+        if (colorBlock == null) colorBlock = new MaterialPropertyBlock();
+        indicator.GetPropertyBlock(colorBlock);
+        // 同時寫兩個常見的顏色屬性，不論用 FrameOutline（_BaseColor）還是一般材質（_Color）都適用
+        colorBlock.SetColor(BaseColorId, c);
+        colorBlock.SetColor(ColorId, c);
+        indicator.SetPropertyBlock(colorBlock);
     }
 
     void OnDrawGizmosSelected()
@@ -275,9 +294,8 @@ public class DisplaySlot : MonoBehaviour
         Gizmos.DrawWireSphere(Center, snapRadius);
 
         // 丟出方向
-        Transform space = directionSpace != null ? directionSpace : transform.root;
         Gizmos.color = Color.red;
-        Vector3 d = space.TransformDirection(ejectDirection).normalized * 0.3f;
+        Vector3 d = DirSpace.TransformDirection(ejectDirection).normalized * 0.3f;
         Gizmos.DrawLine(Center, Center + d);
         Gizmos.DrawSphere(Center + d, 0.01f);
     }
