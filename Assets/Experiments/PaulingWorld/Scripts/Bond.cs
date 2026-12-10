@@ -39,6 +39,9 @@ public class Bond : MonoBehaviour
 
         var bond = go.AddComponent<Bond>();
         bond.Init(a, b, order);
+
+        if (Application.isPlaying)
+            BondAudio.PlayForm((a.transform.position + b.transform.position) * 0.5f, bond.order);
         return bond;
     }
 
@@ -120,6 +123,8 @@ public class Bond : MonoBehaviour
             stretchTimer += Time.deltaTime;
             if (stretchTimer >= breakTime)
             {
+                // 玩家把分子拉開才播斷鍵音效（其他情況的 Break 保持安靜）
+                BondAudio.PlayBreak((atomA.transform.position + atomB.transform.position) * 0.5f);
                 Break(atomA.rebondCooldown);
                 return;
             }
