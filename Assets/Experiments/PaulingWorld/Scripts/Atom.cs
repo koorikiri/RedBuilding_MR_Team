@@ -73,6 +73,43 @@ public class Atom : MonoBehaviour
 
     // 暫存用，避免每個 FixedUpdate 產生垃圾
     static readonly List<Atom> tmpMolecule = new List<Atom>();
+    static readonly List<Atom> tmpLayoutMembers = new List<Atom>();
+
+    // 被展示框吸附中：固定不動、不參與成鍵
+    bool docked;
+
+    public bool IsDocked => docked;
+    public bool HasPendingLayout => needsLayout;
+    public static IReadOnlyList<Atom> Registry => All;
+
+    /// <summary>固定在指定位置。grabbable=false 代表之後不能再抓走。</summary>
+    public void Dock(Vector3 position, bool grabbableAfter)
+    {
+        EndCarry();
+
+        if (!rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+        }
+        transform.position = position;
+        rb.position = position;
+
+        docked = true;
+        grabbable.allowGrab = grabbableAfter;
+    }
+
+    /// <summary>解除固定，並恢復可被抓取。</summary>
+    public void Undock()
+    {
+        if (!docked) return;
+        docked = false;
+        grabbable.allowGrab = true;
+
+        // 被手抓著的那顆，kinematic 由 LabGrabbable 管
+        if (!IsHeld) rb.isKinematic = false;
+    }
 
     public Rigidbody Body => rb;
     public IReadOnlyList<Bond> Bonds => bonds;
@@ -138,6 +175,7 @@ public class Atom : MonoBehaviour
     public bool CanBondWith(Atom other)
     {
         if (other == null || other == this) return false;
+        if (docked || other.docked) return false;
         if (FreeValence <= 0 || other.FreeValence <= 0) return false;
         if (Time.time < lockUntil || Time.time < other.lockUntil) return false;
         return true;
@@ -189,6 +227,22 @@ public class Atom : MonoBehaviour
     void FixedUpdate()
     {
         bool held = IsHeld;
+
+        if (docked)
+        {
+            if (!held)
+            {
+                lastPos = rb.position;
+                lastRot = rb.rotation;
+                wasHeld = false;
+                return;
+            }
+
+            // 從展示框抓出來：整個分子一起解除固定
+            var members = new List<Atom>();
+            GetMolecule(members);
+            foreach (var m in members) m.Undock();
+        }
 
         // 安全網：LabGrabbable 放開時會還原成「抓取前」的 kinematic 狀態，
         // 若抓的當下這顆正被帶著走（kinematic），放開後就會卡在 kinematic，這裡把它救回來
@@ -322,12 +376,12 @@ public class Atom : MonoBehaviour
     /// <summary>兩隻手抓著時成的鍵，等到剩下不超過一隻手抓著再補做鍵角排列。</summary>
     void TryDeferredLayout()
     {
-        var members = new List<Atom>();
-        GetMolecule(members);
+        // 等待期間每個物理步都會呼叫，重用暫存清單避免產生垃圾
+        GetMolecule(tmpLayoutMembers);
 
         int held = 0;
         Atom holder = null;
-        foreach (var m in members)
+        foreach (var m in tmpLayoutMembers)
         {
             if (m.IsHeld) { held++; holder = m; }
         }
