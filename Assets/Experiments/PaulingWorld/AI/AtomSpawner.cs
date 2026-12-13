@@ -45,6 +45,12 @@ public class AtomSpawner : MonoBehaviour
     [Tooltip("連續生成時左右錯開的距離，避免原子疊在一起")]
     public float sideSpacing = 0.12f;
 
+    [Header("PC 模擬器測試")]
+    [Tooltip("在 Unity Editor 用 PC 模擬器時，原子直接生在模擬手把的射線上（右、左輪流），生出來就點得到。Quest 上不影響")]
+    public bool spawnOnPcRay = true;
+    [Tooltip("生在射線上距離手把多遠")]
+    public float pcRayDistance = 0.5f;
+
     [Header("Physics")]
     [Tooltip("勾選：生成的原子不受重力，會漂浮在空中方便組裝。取消：照 prefab 原本設定（會掉到地上）")]
     public bool disableGravity = true;
@@ -117,6 +123,18 @@ public class AtomSpawner : MonoBehaviour
 
         Vector3 pos = h.position + forward * distance + Vector3.up * heightOffset + right * side;
         Quaternion rot = Quaternion.LookRotation(forward, Vector3.up);
+
+        // PC 模擬器：生在模擬手把的射線上，右手、左手輪流，同一條射線上往前錯開
+        if (Application.isEditor && spawnOnPcRay)
+        {
+            bool useRight = (spawnIndex % 2) == 1;   // spawnIndex 已經 +1：第 1 顆右手、第 2 顆左手…
+            GameObject hand = GameObject.Find(useRight ? "PC_RightHand" : "PC_LeftHand");
+            if (hand != null)
+            {
+                float along = pcRayDistance + ((spawnIndex - 1) / 2 % 4) * 0.15f;
+                pos = hand.transform.position + hand.transform.forward * along;
+            }
+        }
 
         // Quest 上若還沒完成房間對位，ScienceLab_Root 會是關閉的；
         // 這時改生成在場景最外層，原子才看得到（只是不受 MR 遮擋）
