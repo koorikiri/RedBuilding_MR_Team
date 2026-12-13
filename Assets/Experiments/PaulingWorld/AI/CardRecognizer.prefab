@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6273859340447809344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7965697707199413857}
+  - component: {fileID: 1099707427327925955}
+  - component: {fileID: 1312896597591641327}
+  m_Layer: 0
+  m_Name: CardRecognizer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7965697707199413857
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6273859340447809344}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1099707427327925955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6273859340447809344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2109188440af6684285914bfd0745d2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementCardRecognizer
+  modelAsset: {fileID: 5022602860645237092, guid: db155169613c7d44e8f912bd31e32463, type: 3}
+  backend: 256
+  questCamera: {fileID: 0}
+  cameraView: {fileID: 0}
+  cropView: {fileID: 0}
+  resultText: {fileID: 0}
+  cropFraction: 0.35
+  cropCenter: {x: 0.5, y: 0.5}
+  flipVertical: 0
+  webcamCropFraction: 0.7
+  webcamIndex: -1
+  showDebugOnScreen: 1
+  inferenceInterval: 0.1
+  minConfidence: 0.8
+  stableCount: 8
+  autoConfirm: 1
+  confirmButton: 1
+  saveCropButton: 2
+--- !u!114 &1312896597591641327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6273859340447809344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85d1f101eae68f44591bdd5462d036df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AtomSpawner
+  recognizer: {fileID: 1099707427327925955}
+  spawnParent: {fileID: 0}
+  head: {fileID: 0}
+  requireAlignedRoom: 1
+  hydrogenPrefab: {fileID: 4736158611929154238, guid: 4015b2682e974c14d96aefee068f3478, type: 3}
+  carbonPrefab: {fileID: 4578504161981657724, guid: 7661e0c26457f1644a89e19b277803fe, type: 3}
+  nitrogenPrefab: {fileID: 4957591923427012402, guid: eb596a959d7accd418c7a91bdeb796b2, type: 3}
+  oxygenPrefab: {fileID: 8362392136276867701, guid: 81f0515ce03d0754482bebd53d182e84, type: 3}
+  distance: 0.9
+  heightOffset: -0.1
+  sideSpacing: 0.12
+  disableGravity: 1
+  floatDamping: 3
+  zoneBounds: {fileID: 0}
+  maxAtoms: 20
+  spawnParentName: PaulingWorld
