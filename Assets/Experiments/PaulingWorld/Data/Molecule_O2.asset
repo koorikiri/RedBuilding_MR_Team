@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4a84a5b68f493bbb5779733d589578, type: 3}
+  m_Name: Molecule_O2
+  m_EditorClassIdentifier: Assembly-CSharp::MoleculeData
+  displayName: "氧氣"
+  formula: O2
+  structureImage: {fileID: 0}
+  description: "空氣中約五分之一是氧氣，由兩個氧原子以雙鍵相連，是生物呼吸與物質燃燒所需的氣體。"
+  hint: "氧原子可以接 2 條鍵。把兩個 O 靠近，它們會直接形成雙鍵。"
+  hydrogen: 0
+  carbon: 0
+  nitrogen: 0
+  oxygen: 2
+  bonds:
+  - a: 3
+    b: 3
+    order: 2
+    count: 1
